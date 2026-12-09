@@ -34,7 +34,7 @@ export default {
       return new Response(
         JSON.stringify({
           status: 'ok',
-          wedding: 'Bekzod & Parvina — 10.01.2027',
+          wedding: 'Bekzod & Parvina — 23.01.2027',
           description: 'Telegram Bot Moderation Worker for Guestbook',
         }),
         { headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } }

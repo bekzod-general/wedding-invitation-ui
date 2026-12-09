@@ -134,7 +134,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Bottom Photo Emblem Tag */}
             <div className="absolute bottom-3 left-0 right-0 text-center pointer-events-none">
               <span className="inline-block px-3 py-1 bg-surface-lowest/90 border border-gold/60 text-gold font-serif text-xs uppercase tracking-widest font-semibold shadow-md">
-                10.01.2027 • BUXORO
+                {t('intro.dateCity')}
               </span>
             </div>
           </div>

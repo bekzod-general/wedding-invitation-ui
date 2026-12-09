@@ -516,7 +516,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
             </div>
 
             <p className="text-xs uppercase tracking-widest text-gold font-mono font-semibold mb-1">
-              10.01.2027 • BEKZOD &amp; PARVINA
+              23.01.2027 • BEKZOD &amp; PARVINA
             </p>
 
             <h3 className="font-serif text-2xl text-gold-shimmer font-normal mb-3">

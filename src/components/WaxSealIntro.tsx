@@ -96,7 +96,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
               B&amp;P
             </span>
             <span className="text-[9px] font-mono text-champagne-muted/70">
-              10.01
+              23.01
             </span>
           </div>
         </div>

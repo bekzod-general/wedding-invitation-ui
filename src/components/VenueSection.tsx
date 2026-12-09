@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Language, WEDDING_CONFIG } from '../data/weddingData';
 import { useParallaxTilt } from '../hooks/useParallaxTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { MapPin, Navigation, Copy, Check, ExternalLink, Phone, Car } from 'lucide-react';
+import { MapPin, Navigation, Copy, Check, ExternalLink, Phone } from 'lucide-react';
 
 interface VenueSectionProps {
   language?: Language;
@@ -67,7 +67,7 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
             <div className="relative w-full h-52 sm:h-64 rounded-sm border border-gold/50 overflow-hidden mb-5 group shadow-lg">
               <img
                 src="/images/venue-ballroom.jpg"
-                alt="Havas Premium Ballroom"
+                alt={t('venue.imageAlt')}
                 className="w-full h-full object-cover animate-ken-burns filter brightness-95 contrast-105"
               />
               {/* Inner Vignette & Border */}
@@ -83,7 +83,7 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
               {/* Venue Tag Overlay */}
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
                 <span className="px-2.5 py-1 bg-surface-lowest/90 border border-gold/50 text-gold font-serif text-[11px] sm:text-xs uppercase tracking-widest font-semibold shadow-md">
-                  «HAVAS PREMIUM» TANTANALAR SAROYI
+                  {t('venue.name')}
                 </span>
                 <span className="px-2.5 py-1 bg-velvet/90 border border-gold/40 text-champagne font-sans text-[11px] font-medium hidden sm:inline-block">
                   18:00
@@ -92,7 +92,7 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
             </div>
 
             <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-gold font-sans font-semibold mb-1.5">
-              <Car className="w-4 h-4 text-gold" />
+              <MapPin className="w-4 h-4 text-gold" />
               <span>{t('venue.badge')}</span>
             </div>
 
@@ -139,11 +139,11 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
                 </div>
               </div>
 
-              {/* Embedded OpenStreetMap centered at Bukhara (39.740825, 64.433365) */}
+              {/* Embedded OpenStreetMap centered on the venue */}
               <div className="h-64 sm:h-72 w-full">
                 <iframe
-                  title="Havas Premium Map"
-                  src={`https://www.openstreetmap.org/export/embed.html?bbox=64.4233%2C39.7308%2C64.4433%2C39.7508&layer=mapnik&marker=${WEDDING_CONFIG.venue.lat}%2C${WEDDING_CONFIG.venue.lng}`}
+                  title={`${t('venue.name')} — ${t('venue.title')}`}
+                  src={WEDDING_CONFIG.venue.embedUrl}
                   className={`w-full h-full ${
                     mapType === 'standard'
                       ? 'filter invert-[0.9] hue-rotate-[180deg] contrast-[1.1] opacity-90 hover:opacity-100'

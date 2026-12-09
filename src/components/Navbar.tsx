@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 B&amp;P
               </span>
               <span className="text-[10px] font-mono text-champagne-muted/80">
-                10.01
+                23.01
               </span>
             </div>
             <p className="text-[10px] sm:text-xs uppercase tracking-wider text-champagne-muted truncate font-sans font-medium">

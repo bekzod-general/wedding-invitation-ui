@@ -19,7 +19,7 @@
     "seal": "B & P",
     "button": "Open Invitation",
     "hint": "We would be honored by your gracious presence",
-    "dateCity": "10.01.2027 • BUKHARA"
+    "dateCity": "23.01.2027 • BUKHARA"
   },
   "hero": {
     "weddingCelebration": "WEDDING CELEBRATION",
@@ -35,8 +35,8 @@
     "family_hosts": "Saidov & Khidirov Families",
     "family_hosts_desc": "The Saidov and Khidirov families cordially welcome all esteemed guests",
     "cityYear": "Bukhara • 2027",
-    "date": "JANUARY 10, 2027",
-    "day_time": "Sunday • 6:00 PM",
+    "date": "JANUARY 23, 2027",
+    "day_time": "Saturday • 6:00 PM",
     "countdown_title": "Countdown to the Celebration",
     "days": "Days",
     "hours": "Hours",
@@ -55,13 +55,11 @@
   },
   "venue": {
     "title": "Celebration Palace & Location",
-    "subtitle": "We await your gracious arrival at the grand \"Havas Premium\" ballroom",
-    "name": "\"Havas Premium\" Grand Palace",
-    "address": "333 Alpomish Street, Bukhara, Uzbekistan",
-    "landmark": "Landmark: Havas Premium Grand Banquet Complex",
-    "parking": "Free guest parking available",
-    "badge": "GRAND BALLROOM | Free Guest Parking",
-    "disclaimer": "Grand Palace \"Havas Premium\" (Bukhara, 333 Alpomish Street - Coordinates: 39.740825, 64.433365). Celebration starts promptly at 18:00. Welcome!",
+    "subtitle": "We await your gracious arrival at the grand \"Zarhal Premium\" ballroom",
+    "name": "Zarhal Premium",
+    "address": "Bukhara",
+    "badge": "GRAND BALLROOM",
+    "disclaimer": "The celebration begins at 18:00. Welcome!",
     "mapModeStandard": "Map",
     "mapModeSatellite": "Satellite",
     "btnYandexGo": "Call with Yandex Go",
@@ -69,13 +67,13 @@
     "btnGoogle": "Google Maps",
     "copyAddress": "Copy Address",
     "addressCopied": "Address copied to clipboard!",
-    "transport": "Parking & transportation:",
-    "adminTitle": "Havas Premium Administration",
+    "adminTitle": "Zarhal Premium Administration",
     "adminDesc": "For questions regarding directions, contact the wedding coordinators",
-    "callAdmin": "+998 (93) 687-08-50"
+    "callAdmin": "+998 (93) 687-08-50",
+    "imageAlt": "Ballroom interior"
   },
   "wishes": {
-    "badge": "10.01.2027 • BUKHARA",
+    "badge": "23.01.2027 • BUKHARA",
     "title": "Wishes & Blessings Guestbook",
     "subtitle": "Bless Bekzod and Parvina with your most heartfelt words",
     "boxTitle": "Send a Blessing",
@@ -121,7 +119,6 @@
   },
   "calendar": {
     "eventTitle": "Bekzod & Parvina — Wedding Celebration",
-    "eventDetails": "The Saidov and Khidirov families cordially invite you to the wedding celebration of Bekzod Murotboyev and Parvina Qosimova.\nVenue: \"Havas Premium\" Grand Palace (333 Alpomish Street, Bukhara).\nGPS: 39.740825, 64.433365",
-    "location": "\"Havas Premium\" Grand Palace, 333 Alpomish Street, Bukhara, Uzbekistan"
+    "eventDetails": "The Saidov and Khidirov families cordially invite you to the wedding celebration of Bekzod Murotboyev and Parvina Qosimova."
   }
 }
