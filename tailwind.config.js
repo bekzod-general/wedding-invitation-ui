@@ -52,8 +52,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['"Bodoni Moda"', 'serif'],
-        sans: ['Raleway', 'sans-serif'],
+        serif: ['"Playfair Display"', 'serif'],
+        sans: ['Poppins', 'Arial', 'sans-serif'],
       },
       letterSpacing: {
         widest: '0.25em',

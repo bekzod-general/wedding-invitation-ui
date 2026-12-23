@@ -4,19 +4,21 @@ interface UseScrollRevealOptions {
   threshold?: number;
   rootMargin?: string;
   once?: boolean;
+  revealOnReducedMotion?: boolean;
 }
 
 export const useScrollReveal = <T extends HTMLElement = HTMLDivElement>({
   threshold = 0.12,
   rootMargin = '0px 0px -40px 0px',
   once = true,
+  revealOnReducedMotion = true,
 }: UseScrollRevealOptions = {}) => {
   const ref = useRef<T | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
 
   useEffect(() => {
     // If user prefers reduced motion, reveal immediately
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (revealOnReducedMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setIsRevealed(true);
       return;
     }
@@ -48,7 +50,7 @@ export const useScrollReveal = <T extends HTMLElement = HTMLDivElement>({
     return () => {
       observer.disconnect();
     };
-  }, [threshold, rootMargin, once]);
+  }, [threshold, rootMargin, once, revealOnReducedMotion]);
 
   return { ref, isRevealed };
 };

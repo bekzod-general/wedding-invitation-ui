@@ -17,7 +17,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   const items = [
     {
-      id: 'hero',
+      id: 'celebration',
       label: t('bottomNav.ceremony'),
       sublabel: t('nav.invitation'),
       icon: Heart,
@@ -38,8 +38,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 bg-surface-lowest/80 backdrop-blur-md border-t border-gold/30 px-2 py-1.5 transition-all shadow-[0_-4px_25px_rgba(107,91,69,0.14)]"
-      aria-label="Mobile navigation"
+      className="floating-nav"
+      aria-label={t('nav.navigation')}
     >
       <div className="max-w-md mx-auto grid grid-cols-3 gap-1">
         {items.map((item) => {
@@ -49,25 +49,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           return (
             <button
               key={item.id}
+              aria-current={isActive ? 'location' : undefined}
               onClick={() => onNavigate(item.id)}
-              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-none transition-all duration-200 relative select-none btn-tactile ${
-                isActive
-                  ? 'text-gold'
-                  : 'text-champagne-muted hover:text-champagne hover:scale-105'
+              className={`flex flex-col items-center justify-center gap-1 py-2 rounded-full transition-colors btn-tactile ${
+                isActive ? 'bg-velvet text-champagne shadow-sm' : 'text-champagne-muted hover:bg-velvet/40'
               }`}
             >
-              {/* Active top indicator line with golden shimmer aura */}
-              {isActive && (
-                <span className="absolute -top-1.5 left-2 right-2 h-[2px] bg-gold shadow-[0_0_10px_rgba(198,161,91,0.45)]" />
-              )}
-              <IconComponent
-                className={`w-4.5 h-4.5 mb-1 transition-all duration-300 ${
-                  isActive
-                    ? 'scale-110 text-gold stroke-[2.4] drop-shadow-[0_0_8px_rgba(198,161,91,0.35)]'
-                    : 'stroke-[1.6]'
-                }`}
-              />
-              <span className="font-sans text-[10px] sm:text-xs uppercase tracking-wider font-semibold">
+              <IconComponent size={18} strokeWidth={isActive ? 2 : 1.6} />
+              <span className="text-[11px] sm:text-xs">
                 {item.label}
               </span>
             </button>

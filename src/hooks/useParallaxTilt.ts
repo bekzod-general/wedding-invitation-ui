@@ -15,23 +15,22 @@ export const useParallaxTilt = <T extends HTMLElement = HTMLDivElement>({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || disabled) return;
+    if (!el || disabled || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let rafId: number | null = null;
 
     const handlePointerMove = (e: PointerEvent) => {
-      // Don't tilt if user prefers reduced motion
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width; // 0 to 1
-      const y = (e.clientY - rect.top) / rect.height; // 0 to 1
-
-      const tiltX = (y - 0.5) * -maxRotation;
-      const tiltY = (x - 0.5) * maxRotation;
-
-      if (rafId) cancelAnimationFrame(rafId);
+      if (e.pointerType === 'touch' || reducedMotion.matches) return;
+      if (rafId !== null) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width; // 0 to 1
+        const y = (e.clientY - rect.top) / rect.height; // 0 to 1
+
+        const tiltX = (y - 0.5) * -maxRotation;
+        const tiltY = (x - 0.5) * maxRotation;
+
         el.style.transform = `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
         el.style.setProperty('--mouse-x', `${(x * 100).toFixed(1)}%`);
         el.style.setProperty('--mouse-y', `${(y * 100).toFixed(1)}%`);

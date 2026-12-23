@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Language, WEDDING_CONFIG } from '../data/weddingData';
+import type { WeddingPhase } from '../hooks/useWeddingClock';
+import { WEDDING_CONFIG } from '../data/weddingData';
 import { useParallaxTilt } from '../hooks/useParallaxTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { MapPin, Navigation, Copy, Check, ExternalLink, Phone } from 'lucide-react';
 
 interface VenueSectionProps {
-  language?: Language;
+  phase: WeddingPhase;
 }
 
-export const VenueSection: React.FC<VenueSectionProps> = () => {
+export const VenueSection: React.FC<VenueSectionProps> = ({ phase }) => {
   const { t } = useTranslation();
-  const [copied, setCopied] = useState(false);
-  const [mapType, setMapType] = useState<'standard' | 'satellite'>('standard');
+  const [copyState, setCopyState] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle');
+  const address = `${t('venue.name')}, ${t('venue.address')} (${WEDDING_CONFIG.venue.lat}, ${WEDDING_CONFIG.venue.lng})`;
   const venueCardRef = useParallaxTilt<HTMLDivElement>({ maxRotation: 4, scale: 1.01 });
 
   // Scroll Reveal triggers
@@ -20,36 +21,36 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
   const cardReveal = useScrollReveal<HTMLDivElement>({ threshold: 0.08 });
   const hotlineReveal = useScrollReveal<HTMLDivElement>({ threshold: 0.1 });
 
-  const handleCopyAddress = () => {
-    navigator.clipboard.writeText(
-      `${t('venue.name')}, ${t('venue.address')} (${WEDDING_CONFIG.venue.lat}, ${WEDDING_CONFIG.venue.lng})`
-    );
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
+  useEffect(() => {
+    if (copyState !== 'copied') return;
+    const timer = window.setTimeout(() => setCopyState('idle'), 2500);
+    return () => window.clearTimeout(timer);
+  }, [copyState]);
+
+  async function handleCopyAddress() {
+    setCopyState('copying');
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopyState('copied');
+    } catch {
+      setCopyState('manual');
+    }
+  }
 
   return (
     <section
-      id="venue"
-      className="relative py-16 px-4 sm:px-6 w-full overflow-x-hidden flex flex-col items-center"
+      id="venue" tabIndex={-1}
+      className="relative pt-24 pb-12 px-4 sm:px-6 w-full overflow-x-hidden flex flex-col items-center"
     >
-      <div className="w-full max-w-lg mx-auto">
+      <div className="w-full max-w-xl mx-auto">
         {/* Section Header with Scroll Reveal */}
         <div
           ref={headerReveal.ref}
-          className={`flex items-center justify-between mb-5 pb-3 border-b border-gold/25 scroll-reveal ${
+          className={`mb-7 scroll-reveal ${
             headerReveal.isRevealed ? 'is-revealed' : ''
           }`}
         >
-          <div className="flex items-center gap-2.5">
-            <MapPin className="w-5 h-5 text-gold" />
-            <h3 className="font-serif text-xl sm:text-2xl text-champagne font-medium">
-              {t('venue.title')}
-            </h3>
-          </div>
-          <span className="text-xs text-gold/90 font-mono bg-surface-lowest px-2.5 py-1 border border-gold/40">
-            {WEDDING_CONFIG.venue.gpsText}
-          </span>
+          <h2 className="section-title">{t('venue.title')}</h2>
         </div>
 
         {/* Venue Title, Ballroom Photo & Amenities Card with 3D Parallax Tilt & Scroll Reveal */}
@@ -64,28 +65,23 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
             className="glass-card-elevated interactive-tilt p-5 sm:p-7 mb-6 relative text-left overflow-hidden"
           >
             {/* Grand Ballroom Photo Banner embedded directly inside Card with Gold Accents */}
-            <div className="relative w-full h-52 sm:h-64 rounded-sm border border-gold/50 overflow-hidden mb-5 group shadow-lg">
+            <div className="relative w-full h-52 sm:h-64 rounded-2xl border border-gold/50 overflow-hidden mb-5 group shadow-lg">
               <img
                 src="/images/venue-ballroom.jpg"
+                loading="lazy"
                 alt={t('venue.imageAlt')}
                 className="w-full h-full object-cover animate-ken-burns filter brightness-95 contrast-105"
               />
               {/* Inner Vignette & Border */}
               <div className="absolute inset-0 bg-gradient-to-t from-surface-lowest via-transparent to-transparent pointer-events-none" />
-              <div className="absolute inset-1.5 border border-gold/30 pointer-events-none" />
-
-              {/* Corner Filigrees */}
-              <div className="absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-gold" />
-              <div className="absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-gold" />
-              <div className="absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-gold" />
-              <div className="absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-gold" />
+              <div className="absolute rounded-xl inset-1.5 border border-gold/30 pointer-events-none" />
 
               {/* Venue Tag Overlay */}
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                <span className="px-2.5 py-1 bg-surface-lowest/90 border border-gold/50 text-gold font-serif text-[11px] sm:text-xs uppercase tracking-widest font-semibold shadow-md">
+                <span className="rounded-full px-2.5 py-1 bg-surface-lowest/90 border border-gold/50 text-gold font-serif text-[11px] sm:text-xs uppercase tracking-widest font-semibold shadow-md">
                   {t('venue.name')}
                 </span>
-                <span className="px-2.5 py-1 bg-velvet/90 border border-gold/40 text-champagne font-sans text-[11px] font-medium hidden sm:inline-block">
+                <span className="rounded-full px-2.5 py-1 bg-velvet/90 border border-gold/40 text-champagne font-sans text-[11px] font-medium hidden sm:inline-block">
                   18:00
                 </span>
               </div>
@@ -104,39 +100,14 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
               {t('venue.address')}
             </p>
 
-            <p className="text-xs sm:text-sm text-gold/95 italic font-sans mb-5 p-3.5 bg-surface-lowest/80 border border-gold/30 leading-relaxed">
-              "{t('venue.disclaimer')}"
+            <p className="invitation-quote text-center rounded-2xl mb-5 p-3.5 bg-surface-lowest/80 border border-gold/30 leading-relaxed">
+              {phase === 'after' ? t('hero.date') : phase === 'celebrating' ? t('hero.celebrating') : t('venue.disclaimer')}
             </p>
 
             {/* Interactive Map Card with Golden Border Sheen */}
-            <div className="relative border border-gold/50 shadow-velvet-depth overflow-hidden bg-void mb-5 transition-all hover:border-gold/70">
-              {/* Map Header with Satellite / Standard Toggle */}
-              <div className="bg-surface-lowest/80 px-3.5 py-2 border-b border-gold/25 flex items-center justify-between text-xs">
-                <span className="text-champagne-muted font-sans text-xs uppercase tracking-wider font-medium">
-                  {WEDDING_CONFIG.venue.gpsText}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => setMapType('standard')}
-                    className={`px-2.5 py-1 text-[10px] uppercase tracking-wider border transition-all ${
-                      mapType === 'standard'
-                        ? 'bg-velvet/80 text-champagne border-gold font-bold shadow-gold-subtle'
-                        : 'text-champagne-muted border-transparent hover:bg-velvet/50 hover:text-champagne'
-                    }`}
-                  >
-                    {t('venue.mapModeStandard')}
-                  </button>
-                  <button
-                    onClick={() => setMapType('satellite')}
-                    className={`px-2.5 py-1 text-[10px] uppercase tracking-wider border transition-all ${
-                      mapType === 'satellite'
-                        ? 'bg-velvet/80 text-champagne border-gold font-bold shadow-gold-subtle'
-                        : 'text-champagne-muted border-transparent hover:bg-velvet/50 hover:text-champagne'
-                    }`}
-                  >
-                    {t('venue.mapModeSatellite')}
-                  </button>
-                </div>
+            <div className="relative rounded-2xl border border-gold/50 shadow-velvet-depth overflow-hidden bg-void mb-5 transition-all hover:border-gold/70">
+              <div className="bg-surface-lowest/80 px-3.5 py-2 border-b border-gold/25 text-xs text-champagne-muted tracking-wider">
+                {WEDDING_CONFIG.venue.gpsText}
               </div>
 
               {/* Embedded OpenStreetMap centered on the venue */}
@@ -144,11 +115,7 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
                 <iframe
                   title={`${t('venue.name')} — ${t('venue.title')}`}
                   src={WEDDING_CONFIG.venue.embedUrl}
-                  className={`w-full h-full ${
-                    mapType === 'standard'
-                      ? 'saturate-[0.8] opacity-95 hover:opacity-100'
-                      : 'opacity-95'
-                  } transition-all`}
+                  className="w-full h-full saturate-[0.8] opacity-95 hover:opacity-100 transition-opacity"
                   loading="lazy"
                 />
               </div>
@@ -159,7 +126,7 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
               href={WEDDING_CONFIG.venue.yandexMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-4 bg-gold-foil text-void font-sans text-xs sm:text-sm uppercase tracking-widest font-bold border border-gold shadow-gold-glow hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2 mb-3"
+              className="w-full py-4 px-4 bg-gold-foil text-base flex items-center justify-center gap-2 mb-3"
             >
               <MapPin className="w-4 h-4 text-void" />
               <span>{t('venue.btnYandexMaps')}</span>
@@ -167,45 +134,53 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
             </a>
 
             {/* Secondary Action Buttons Row */}
-            <div className="grid grid-cols-3 gap-2 mb-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-1">
               <a
                 href={WEDDING_CONFIG.venue.yandexGoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 px-2 bg-surface/80 hover:bg-velvet text-champagne font-sans text-xs uppercase tracking-wider font-semibold border border-gold/40 hover:border-gold transition-all flex items-center justify-center gap-1.5 text-center truncate hover:scale-[1.02] active:scale-95 btn-tactile"
+                className="secondary-action py-3 px-2 text-xs flex items-center justify-center gap-1.5 text-center btn-tactile"
                 title={t('venue.btnYandexGo')}
               >
                 <Navigation className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                <span className="truncate">Yandex Go</span>
+                <span className="break-words">Yandex Go</span>
               </a>
 
               <a
                 href={WEDDING_CONFIG.venue.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 px-2 bg-surface/80 hover:bg-velvet text-champagne font-sans text-xs uppercase tracking-wider font-semibold border border-gold/40 hover:border-gold transition-all flex items-center justify-center gap-1.5 text-center truncate hover:scale-[1.02] active:scale-95 btn-tactile"
+                className="secondary-action py-3 px-2 text-xs flex items-center justify-center gap-1.5 text-center btn-tactile"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                <span className="truncate">{t('venue.btnGoogle')}</span>
+                <span className="break-words">{t('venue.btnGoogle')}</span>
               </a>
 
               <button
                 onClick={handleCopyAddress}
-                className="py-3 px-2 bg-surface/80 hover:bg-velvet text-champagne font-sans text-xs uppercase tracking-wider font-semibold border border-gold/40 hover:border-gold transition-all flex items-center justify-center gap-1.5 text-center truncate hover:scale-[1.02] active:scale-95 btn-tactile"
+                disabled={copyState === 'copying'}
+                aria-live="polite"
+                className="col-span-2 sm:col-span-1 secondary-action py-3 px-2 text-xs flex items-center justify-center gap-1.5 text-center btn-tactile"
               >
-                {copied ? (
+                {copyState === 'copied' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald flex-shrink-0" />
-                    <span className="text-emerald truncate">{t('venue.addressCopied')}</span>
+                    <span className="text-emerald">{t('venue.addressCopied')}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                    <span className="truncate">{t('venue.copyAddress')}</span>
+                    <span className="break-words">{t('venue.copyAddress')}</span>
                   </>
                 )}
               </button>
             </div>
+            {copyState === 'manual' && (
+              <div role="status" className="mt-3 text-sm">
+                <p>{t('venue.manualCopy')}</p>
+                <p className="select-all font-medium mt-1">{address}</p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -227,7 +202,7 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
           </p>
           <a
             href={`tel:${WEDDING_CONFIG.venue.organizerPhone.replace(/\s+/g, '')}`}
-            className="inline-flex items-center gap-2.5 px-6 py-2.5 bg-velvet/80 hover:bg-velvet border border-gold/50 text-gold text-xs sm:text-sm font-mono font-semibold tracking-wider transition-all hover:scale-105 active:scale-95 btn-tactile"
+            className="inline-flex items-center gap-2.5 px-6 py-3 secondary-action text-sm btn-tactile"
           >
             <Phone className="w-4 h-4 text-gold" />
             <span>{WEDDING_CONFIG.venue.organizerPhone}</span>

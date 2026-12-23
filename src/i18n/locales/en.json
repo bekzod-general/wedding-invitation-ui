@@ -1,5 +1,6 @@
 {
   "nav": {
+    "navigation": "Sections",
     "invitation": "Invitation",
     "venue": "Venue",
     "wishes": "Wishes",
@@ -13,13 +14,12 @@
     "wishes": "Wishes"
   },
   "intro": {
-    "title": "Wedding Invitation",
     "groomBrideNames": "Bekzod & Parvina",
-    "names": "Bekzod Murotboyev & Parvina Qosimova",
-    "seal": "B & P",
-    "button": "Open Invitation",
-    "hint": "We would be honored by your gracious presence",
-    "dateCity": "23.01.2027 • BUKHARA"
+    "date": "Wedding · January 23, 2027",
+    "title": "We invite you\nto our wedding",
+    "hint": "It would mean the world to us\nto share this day with you.",
+    "button": "Open invitation",
+    "language": "Language"
   },
   "hero": {
     "weddingCelebration": "WEDDING CELEBRATION",
@@ -31,7 +31,7 @@
     "names_sub": "MUROTBOYEV • QOSIMOVA",
     "blessing_quote": "«May the sacred union of two loving souls, blessed by the Almighty, be filled with everlasting peace, abundance, and eternal love.»",
     "invitation_dear": "Dearly Respected & Beloved Guests!",
-    "invitation_text": "We joyfully invite you to celebrate our love and wedding banquet as we begin our new life together. Your presence and heartfelt blessings will be our greatest honor.",
+    "invitation_text": "When we picture our wedding day, we see the smiles of the people we love. We hope yours will be among them. Come celebrate with us in Bukhara as we begin our life together.",
     "family_hosts": "Saidov & Khidirov Families",
     "family_hosts_desc": "The Saidov and Khidirov families cordially welcome all esteemed guests",
     "cityYear": "Bukhara • 2027",
@@ -48,10 +48,19 @@
     "viewVenue": "View Venue Location",
     "musicLabel": "WEDDING MUSIC",
     "audio_playing": "Rustam Fayziyev — Dunyadan Uzak",
-    "audio_live": "LIVE",
+    "audio_live": "Playing",
     "venueTeaserTitle": "BALLROOM & LOCATION",
     "venueTime": "Bukhara • 18:00",
-    "viewOnMap": "VIEW ON MAP"
+    "viewOnMap": "VIEW ON MAP",
+    "signature": "With love, Bekzod & Parvina",
+    "today": "Today we say “I do”",
+    "celebrating": "Our celebration has begun!",
+    "after": "Thank you for celebrating with us",
+    "gratitude": "We would love to read your memories of the day.",
+    "afterLetter": "Long after the music fades, we’ll remember the laughter, the embraces and the kind words you shared. Thank you for being part of the very first day of our family.",
+    "paused": "Off",
+    "audioError": "Music is unavailable. Tap play to try again.",
+    "todayLetter": "Today we begin our life together. As we look around the room, it’s your familiar faces that will make Bukhara feel like home. We’re so glad to share this day with you."
   },
   "venue": {
     "title": "Celebration Palace & Location",
@@ -60,17 +69,16 @@
     "address": "Bukhara",
     "badge": "GRAND BALLROOM",
     "disclaimer": "The celebration begins at 18:00. Welcome!",
-    "mapModeStandard": "Map",
-    "mapModeSatellite": "Satellite",
     "btnYandexGo": "Call with Yandex Go",
     "btnYandexMaps": "Yandex Maps",
     "btnGoogle": "Google Maps",
     "copyAddress": "Copy Address",
-    "addressCopied": "Address copied to clipboard!",
+    "addressCopied": "Copied",
     "adminTitle": "Zarhal Premium Administration",
     "adminDesc": "For questions regarding directions, contact the wedding coordinators",
     "callAdmin": "+998 (93) 687-08-50",
-    "imageAlt": "Ballroom interior"
+    "imageAlt": "Ballroom interior",
+    "manualCopy": "Select and copy the address below."
   },
   "wishes": {
     "badge": "23.01.2027 • BUKHARA",
@@ -98,11 +106,17 @@
     "wallTitle": "Guestbook Messages",
     "wallBadge": "Blessings",
     "countSuffix": "wishes",
-    "pendingNoticeTitle": "Wish Received With Love!",
-    "pendingNoticeDesc": "Thank you so much! Your heartfelt blessing has been forwarded to Bekzod & Parvina. Once confirmed by the couple, it will appear on the wedding wall.",
+    "pendingNoticeTitle": "Thank you, {{name}}!",
+    "pendingNoticeDesc": "Your wish is saved. It will appear here once we approve it.",
     "pendingBadge": "Pending couple's approval",
     "submitting": "Sending...",
-    "closeModal": "Understood, thank you"
+    "closeModal": "Understood, thank you",
+    "slow": "Still saving. Check your connection and keep this page open.",
+    "failed": "We couldn’t save your wish. Your text is still here. Please try again.",
+    "retry": "Try again",
+    "loading": "Loading wishes…",
+    "unavailable": "Wishes are temporarily unavailable.",
+    "heart": "Like this wish"
   },
   "audio": {
     "music": "Music",

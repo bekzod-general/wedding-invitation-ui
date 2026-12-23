@@ -13,11 +13,11 @@ export const Footer: React.FC<FooterProps> = () => {
   const footerReveal = useScrollReveal<HTMLDivElement>({ threshold: 0.1 });
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   return (
-    <footer className="relative py-12 px-4 border-t border-gold/25 bg-surface-lowest text-center w-full overflow-x-hidden">
+    <footer className="relative py-12 px-4 border-t border-gold/25 bg-surface-container/50 text-center w-full overflow-x-hidden">
       <div
         ref={footerReveal.ref}
         className={`max-w-md mx-auto space-y-4 scroll-reveal ${
@@ -27,20 +27,13 @@ export const Footer: React.FC<FooterProps> = () => {
         {/* Back to top button */}
         <button
           onClick={scrollToTop}
-          className="inline-flex items-center justify-center p-3 border border-gold/50 bg-velvet/50 hover:bg-velvet text-gold transition-all hover:scale-105 active:scale-95 mb-2.5"
-          aria-label="Back to top"
+          className="rounded-full mx-auto flex items-center justify-center p-3 border border-gold/50 bg-velvet/50 hover:bg-velvet text-gold transition-all hover:scale-105 active:scale-95 mb-2.5"
+          aria-label={t('nav.invitation')}
         >
           <ChevronUp className="w-5 h-5 text-gold" />
         </button>
 
-        {/* Monogram Heraldry Emblem */}
-        <div className="relative inline-flex items-center justify-center">
-          <div className="w-12 h-12 border border-gold/70 flex items-center justify-center rotate-45 bg-velvet/60 shadow-gold-subtle">
-            <span className="-rotate-45 font-serif text-sm text-gold font-light tracking-widest">
-              BP
-            </span>
-          </div>
-        </div>
+        <div className="cover-script">{t('intro.groomBrideNames')}</div>
 
         <h3 className="font-serif text-xl sm:text-2xl text-gold-shimmer font-normal tracking-wider leading-tight">
           {t('footer.thankYou')}
@@ -50,14 +43,14 @@ export const Footer: React.FC<FooterProps> = () => {
           <p className="text-xs uppercase tracking-widest text-champagne-muted font-sans mb-1.5 font-medium">
             {t('footer.familyHonor')}
           </p>
-          <p className="font-serif text-sm sm:text-base text-gold italic font-light max-w-sm mx-auto leading-relaxed">
+          <p className="invitation-quote max-w-sm mx-auto">
             {t('footer.quote')}
           </p>
         </div>
 
         <div className="hairline-gold w-28 mx-auto my-4" />
 
-        <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-champagne-muted font-mono">
+        <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-champagne-muted font-sans">
           <span>{t('footer.copyright')}</span>
           <span>•</span>
           <Heart className="w-3.5 h-3.5 text-velvet fill-velvet" />

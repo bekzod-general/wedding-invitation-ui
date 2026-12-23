@@ -47,11 +47,12 @@ export const isFirebaseConfigured = (): boolean => {
  * Zero mock data, zero local storage.
  */
 export const subscribeToApprovedWishes = (
-  onUpdate: (wishes: Wish[]) => void
+  onUpdate: (wishes: Wish[]) => void,
+  onError: () => void
 ): Unsubscribe => {
   if (!db) {
     console.warn('Firestore is not ready. Waiting for valid configuration...');
-    onUpdate([]);
+    onError();
     return () => {};
   }
 
@@ -71,10 +72,6 @@ export const subscribeToApprovedWishes = (
             ? data.createdAt
             : Date.now();
 
-          const dateObj = new Date(createdAtMillis);
-          const hours = String(dateObj.getHours()).padStart(2, '0');
-          const minutes = String(dateObj.getMinutes()).padStart(2, '0');
-
           remoteWishes.push({
             id: docSnap.id,
             name: data.name || '',
@@ -83,8 +80,6 @@ export const subscribeToApprovedWishes = (
             message: data.message || '',
             hearts: typeof data.hearts === 'number' ? data.hearts : 1,
             status: data.status || 'approved',
-            time: `${hours}:${minutes}`,
-            dateType: 'today',
             createdAt: createdAtMillis,
           });
         });
@@ -100,12 +95,12 @@ export const subscribeToApprovedWishes = (
       },
       (error) => {
         console.error('Firestore onSnapshot error:', error);
-        onUpdate([]);
+        onError();
       }
     );
   } catch (err) {
     console.error('Failed to create Firestore listener:', err);
-    onUpdate([]);
+    onError();
     return () => {};
   }
 };
@@ -132,35 +127,23 @@ export const submitGuestWish = async (
   const fullMessage = `${payload.virtualGift} ${payload.message}`.trim();
   const wishesCol = collection(db, 'wishes');
 
-  // 1. Write document to Firestore with a 6-second safety timeout
-  const timeoutPromise = new Promise<never>((_, reject) =>
-    setTimeout(
-      () =>
-        reject(
-          new Error(
-            "Firestore ulanish vaqti tugadi. Iltimos, Firebase konsolida (Build -> Firestore Database) 'Create database' tugmasini bosganingizni tekshiring."
-          )
-        ),
-      6000
-    )
-  );
+  // A timeout cannot cancel a Firestore write. Wait for acknowledgement before enabling retries.
+  const { id } = await addDoc(wishesCol, {
+    name: payload.name.trim(),
+    initials: payload.initials,
+    relationshipKey: payload.relationshipKey,
+    message: fullMessage,
+    hearts: 1,
+    status: 'pending',
+    createdAt: serverTimestamp(),
+  });
 
-  const docRef = await Promise.race([
-    addDoc(wishesCol, {
-      name: payload.name.trim(),
-      initials: payload.initials,
-      relationshipKey: payload.relationshipKey,
-      message: fullMessage,
-      hearts: 1,
-      status: 'pending',
-      createdAt: serverTimestamp(),
-    }),
-    timeoutPromise,
-  ]);
+  // A notification failure must never trigger a second guestbook entry.
+  void notifyModerator(id, payload, fullMessage);
+  return { id, status: 'pending' };
+};
 
-  const actualId = docRef.id;
-
-  // 2. Notify Telegram Bot via Cloudflare Worker
+async function notifyModerator(actualId: string, payload: SubmitWishPayload, fullMessage: string) {
   const rawWorkerUrl = import.meta.env.VITE_TELEGRAM_WORKER_URL || '';
   const workerBaseUrl = rawWorkerUrl
     .replace(/\/api\/telegram-webhook\/?$/, '')
@@ -169,8 +152,9 @@ export const submitGuestWish = async (
 
   if (workerBaseUrl) {
     try {
-      await fetch(`${workerBaseUrl}/api/notify-wish`, {
+      const response = await fetch(`${workerBaseUrl}/api/notify-wish`, {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           wishId: actualId,
@@ -181,13 +165,12 @@ export const submitGuestWish = async (
           virtualGift: payload.virtualGift,
         }),
       });
+      if (!response.ok) throw new Error(`Notification failed (${response.status})`);
     } catch (notifyErr) {
       console.error('Telegram notification worker call failed:', notifyErr);
     }
   }
-
-  return { id: actualId, status: 'pending' };
-};
+}
 
 /**
  * Atomically increments or decrements hearts in Firestore.

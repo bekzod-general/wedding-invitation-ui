@@ -27,12 +27,12 @@ const SingleDigitRoller: React.FC<SingleDigitRollerProps> = ({ digit }) => {
   }, [digit]);
 
   return (
-    <div className="relative h-9 sm:h-11 w-4.5 sm:w-6 flex items-center justify-center overflow-hidden">
+    <div className="relative h-[1.35em] w-[.53em] flex items-center justify-center overflow-hidden">
       {/* Outgoing previous digit sliding down out */}
       {isRolling && prev !== null && (
         <span
           key={`prev-${prev}`}
-          className="absolute inset-0 flex items-center justify-center font-serif text-2xl sm:text-3xl md:text-4xl text-gold-shimmer font-normal tracking-tight select-none pointer-events-none"
+          className="absolute inset-0 flex items-center justify-center select-none pointer-events-none"
           style={{ animation: 'rollerSlideDownOut 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards' }}
         >
           {prev}
@@ -42,7 +42,7 @@ const SingleDigitRoller: React.FC<SingleDigitRollerProps> = ({ digit }) => {
       {/* Incoming current digit sliding down in */}
       <span
         key={`curr-${current}`}
-        className={`flex items-center justify-center font-serif text-2xl sm:text-3xl md:text-4xl text-gold-shimmer font-normal tracking-tight select-none ${
+        className={`flex items-center justify-center select-none ${
           isRolling ? 'pointer-events-none' : ''
         }`}
         style={
@@ -64,22 +64,17 @@ interface FlipDigitProps {
 
 export const FlipDigit: React.FC<FlipDigitProps> = ({ value, label }) => {
   const formatted = String(value).padStart(2, '0');
-  const tens = formatted[0];
-  const units = formatted[1];
 
   return (
-    <div className="bg-surface-container/95 border border-gold/45 p-2.5 sm:p-4 text-center shadow-md relative overflow-hidden group hover:border-gold/70 transition-all hover:scale-[1.02]">
-      {/* Subtle mechanical split-flap horizontal center seam */}
-      <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-gold/15 pointer-events-none z-10" />
-
-      {/* Digits Display with Individual Roller Wheels */}
-      <div className="flex items-center justify-center gap-0.5">
-        <SingleDigitRoller digit={tens} />
-        <SingleDigitRoller digit={units} />
+    <div className="countdown-tile">
+      <div className="countdown-value flex items-center justify-center" aria-hidden="true">
+        {Array.from(formatted, (digit, index) => (
+          <SingleDigitRoller key={formatted.length - index} digit={digit} />
+        ))}
       </div>
 
-      <div className="text-[10px] sm:text-xs uppercase tracking-widest text-champagne-muted font-sans mt-1 font-medium">
-        {label}
+      <div className="text-xs uppercase tracking-widest text-champagne-muted font-sans mt-1 font-medium">
+        <span className="sr-only">{formatted} </span>{label}
       </div>
     </div>
   );

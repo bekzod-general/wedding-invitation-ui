@@ -133,7 +133,8 @@ export default {
           tgData = await retryRes.json();
         }
 
-        return new Response(JSON.stringify({ success: true, telegram: tgData }), {
+        return new Response(JSON.stringify({ success: tgData?.ok === true }), {
+          status: tgData?.ok === true ? 200 : 502,
           headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
         });
       } catch (err: any) {

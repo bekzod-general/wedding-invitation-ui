@@ -1,5 +1,6 @@
 {
   "nav": {
+    "navigation": "Bo‘limlar",
     "invitation": "Taklifnoma",
     "venue": "Manzil",
     "wishes": "Ezgu Tilaklar",
@@ -13,13 +14,12 @@
     "wishes": "Tilaklar"
   },
   "intro": {
-    "title": "Nikoh To'yi Taklifnomasi",
     "groomBrideNames": "Bekzod & Parvina",
-    "names": "Bekzod Murotboyev & Parvina Qosimova",
-    "seal": "B & P",
-    "button": "Taklifnomani Ochish",
-    "hint": "Sizni tantanamizda ko'rishdan mamnunmiz",
-    "dateCity": "23.01.2027 • BUXORO"
+    "date": "Nikoh to‘yi · 23-yanvar 2027",
+    "title": "Sizni to‘yimizga\nchin dildan taklif etamiz",
+    "hint": "Ushbu qutlug‘ kunimizda sizni\nko‘rishdan baxtiyor bo‘lamiz.",
+    "button": "Taklifnomani ochish",
+    "language": "Til"
   },
   "hero": {
     "weddingCelebration": "NIKOH TO'YI",
@@ -31,7 +31,7 @@
     "names_sub": "MUROTBOYEV • QOSIMOVA",
     "blessing_quote": "«Qodir Tangrining marhamati bilan bog'langan ikki qalb rishtalari tinchlik, fayz-u baraka va abadiy muhabbat bilan to'lsin.»",
     "invitation_dear": "Hurmatli va Aziz Mehmonimiz!",
-    "invitation_text": "Sizni hayotimizdagi eng quvonchli va unutilmas kunimiz — nikoh to'yimiz munosabati bilan yoziladigan dasturxonimizga lutfan taklif etamiz. Tashrifingiz to'yimizning eng go'zal ko'rki bo'ladi.",
+    "invitation_text": "To‘y kunimizni ko‘z oldimizga keltirsak, avvalo azizlarimizning tabassumlarini ko‘ramiz. O‘sha kuni sizni ham yonimizda ko‘rishni juda istaymiz. Buxoroda nikoh to‘yimiz quvonchini biz bilan baham ko‘ring.",
     "family_hosts": "Saidovlar va Xidirovlar xonadonlari",
     "family_hosts_desc": "Saidovlar va Xidirovlar xonadonlari barcha aziz mehmonlarni orziqib kutadi",
     "cityYear": "Buxoro • 2027",
@@ -48,10 +48,19 @@
     "viewVenue": "To'yxona Manzilini Ko'rish",
     "musicLabel": "TO'Y MUSIQASI",
     "audio_playing": "Rustam Fayziyev — Dunyadan Uzak",
-    "audio_live": "LIVE",
+    "audio_live": "Yangramoqda",
     "venueTeaserTitle": "TO'YXONA VA MANZIL",
     "venueTime": "Buxoro • 18:00",
-    "viewOnMap": "XARITADA KO'RISH"
+    "viewOnMap": "XARITADA KO'RISH",
+    "signature": "Mehr bilan, Bekzod va Parvina",
+    "today": "Bugun nikoh to‘yimiz!",
+    "celebrating": "To‘yimiz boshlandi!",
+    "after": "Quvonchimizga sherik bo‘lganingiz uchun rahmat",
+    "gratitude": "To‘yimizdan qolgan xotiralaringizni biz bilan bo‘lishing.",
+    "afterLetter": "Musiqa sadolari tingan bo‘lsa ham, kulgularingiz, samimiy tilaklaringiz va duolaringiz qalbimizda qoladi. Oilamizning ilk kunini biz bilan baham ko‘rganingiz uchun rahmat.",
+    "paused": "O‘chiq",
+    "audioError": "Musiqani ijro etib bo‘lmadi. Qayta urinib ko‘ring.",
+    "todayLetter": "Bugun birgalikdagi hayotimizning ilk sahifasini ochyapmiz. Shu unutilmas kunda sizni yonimizda ko‘rish biz uchun katta baxt. Quvonchimizga sherik bo‘lganingiz uchun rahmat."
   },
   "venue": {
     "title": "To'yxona Manzili",
@@ -60,17 +69,16 @@
     "address": "Buxoro",
     "badge": "TANTANALAR SAROYI",
     "disclaimer": "Tantanali marosim soat 18:00 da boshlanadi. Tashrifingizdan mamnun bo'lamiz!",
-    "mapModeStandard": "Xarita",
-    "mapModeSatellite": "Sun'iy Yo'ldosh",
     "btnYandexGo": "Yandex Go orqali chaqirish",
     "btnYandexMaps": "Yandex Xarita",
     "btnGoogle": "Google Maps",
     "copyAddress": "Nusxalash",
-    "addressCopied": "Manzil nusxalandi!",
+    "addressCopied": "Nusxalandi",
     "adminTitle": "Zarhal Premium Ma'muriyati",
     "adminDesc": "Manzil yoki tashrif bo'yicha qiyinchilik tug'ilsa, marosim ma'murlariga bog'laning",
     "callAdmin": "+998 (93) 687-08-50",
-    "imageAlt": "Tantanalar zali"
+    "imageAlt": "Tantanalar zali",
+    "manualCopy": "Quyidagi manzilni belgilang va nusxalang."
   },
   "wishes": {
     "badge": "23.01.2027 • BUXORO",
@@ -98,11 +106,17 @@
     "wallTitle": "Mehmonlar Tilaklari",
     "wallBadge": "Og'yo'l tilaklari",
     "countSuffix": "ta tilak",
-    "pendingNoticeTitle": "Tilagingiz Qabul Qilindi!",
-    "pendingNoticeDesc": "Katta rahmat! Sizning samimiy tilagingiz Bekzod va Parvinaga yuborildi. Kelin-kuyov tasdiqlashi bilanoq u to'y devorida barchaga ko'rinadi.",
+    "pendingNoticeTitle": "Rahmat, {{name}}!",
+    "pendingNoticeDesc": "Tilagingiz saqlandi. Biz tasdiqlaganimizdan so‘ng u shu yerda ko‘rinadi.",
     "pendingBadge": "Kelin-kuyov tasdiqlashi kutilmoqda",
     "submitting": "Yuborilmoqda...",
-    "closeModal": "Tushundim, rahmat"
+    "closeModal": "Tushundim, rahmat",
+    "slow": "Tilagingiz saqlanmoqda. Internet aloqasini tekshiring va sahifani yopmang.",
+    "failed": "Tilagingizni saqlab bo‘lmadi. Matningiz shu yerda. Qayta urinib ko‘ring.",
+    "retry": "Qayta urinish",
+    "loading": "Tilaklar yuklanmoqda…",
+    "unavailable": "Tilaklarni hozircha ko‘rsatib bo‘lmaydi.",
+    "heart": "Tilakni yoqtirish"
   },
   "audio": {
     "music": "Musiqa",

@@ -1,3 +1,4 @@
+import { readPreference, savePreference } from '../lib/preferences';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import uz from './locales/uz.json';
@@ -67,12 +68,12 @@ const determineInitialLanguage = (): SupportedLanguage => {
     // 1. Check URL path first (e.g. /ru, /uz, /en)
     const pathLang = getLanguageFromPath(window.location.pathname);
     if (pathLang) {
-      localStorage.setItem(STORAGE_KEY, pathLang);
+      savePreference(STORAGE_KEY, pathLang);
       return pathLang;
     }
 
     // 2. Check localStorage
-    const saved = localStorage.getItem(STORAGE_KEY) as SupportedLanguage | null;
+    const saved = readPreference(STORAGE_KEY) as SupportedLanguage | null;
     if (saved && SUPPORTED_LANGUAGES.includes(saved)) {
       return saved;
     }
@@ -101,7 +102,7 @@ i18n
 i18n.on('languageChanged', (lng) => {
   if (typeof window !== 'undefined') {
     const validLang = (SUPPORTED_LANGUAGES.includes(lng as SupportedLanguage) ? lng : 'uz') as SupportedLanguage;
-    localStorage.setItem(STORAGE_KEY, validLang);
+    savePreference(STORAGE_KEY, validLang);
     document.documentElement.lang = validLang;
     updatePathForLanguage(validLang);
   }

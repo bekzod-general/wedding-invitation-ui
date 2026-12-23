@@ -3,41 +3,26 @@
 @tailwind utilities;
 
 :root {
+  --gold-button: linear-gradient(120deg, #e4cd9a, #f3e3b8 35%, #c6a15b);
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
+  main :is(input, textarea, button, a) { scroll-margin-block: 5rem 6rem; }
+
   body {
     background-color: theme('colors.void');
     color: theme('colors.champagne.DEFAULT');
-    font-family: 'Raleway', sans-serif;
+    font-family: theme('fontFamily.sans');
   }
 
   h1, h2, h3, h4, .font-serif {
-    font-family: 'Bodoni Moda', serif;
+    font-family: theme('fontFamily.serif');
   }
 }
 
 @layer utilities {
-  /* 3D Transform Utilities */
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-
-  .perspective-1200 {
-    perspective: 1200px;
-  }
-
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
-
-  .backface-hidden {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-
   /* Luxury Gold Gradient Text */
   .text-gold-metallic {
     background: linear-gradient(135deg, #8A6A2C 0%, #9C7A35 50%, #6B5B45 100%);
@@ -61,12 +46,72 @@
     animation: goldShimmerSweep 6s linear infinite;
   }
 
-  /* Shimmering Gold Foil Button with Tactile Feedback */
+  .glass-card, .glass-card-elevated {
+    border-radius: 1.5rem;
+  }
+
+  .invitation-quote {
+    font: italic 500 clamp(1.2rem, 2.5vw, 1.4rem)/1.5 'Cormorant Garamond', serif;
+    color: theme('colors.champagne.muted');
+  }
+
+  .section-title {
+    font: 400 clamp(1.6rem, 4vw, 2.25rem)/1.25 'Playfair Display', serif;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .section-title::before {
+    content: '✦';
+    display: block;
+    width: 10rem;
+    margin: 0 auto .9rem;
+    color: theme('colors.gold.DEFAULT');
+    font: 1rem/1 serif;
+    background: linear-gradient(90deg, transparent, currentColor 35%, transparent 40% 60%, currentColor 65%, transparent) center / 100% 1px no-repeat;
+  }
+
+  .celebration-intro {
+    background: linear-gradient(#f1e8d8a6 80%, transparent);
+  }
+
+  .countdown-tile {
+    background: #fbf7efed;
+    border: 1px solid theme('colors.gold.border');
+    border-radius: 1.5rem;
+    padding-block: 1.7rem;
+    box-shadow: inset 0 1px 0 #ffffff80, 0 12px 32px #6b5b451a;
+  }
+
+  .countdown-value {
+    font: bold clamp(2.875rem, 6vw, 3.5rem)/1.2 'Times New Roman', serif;
+    color: theme('colors.gold.dark');
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @media (max-height: 640px) {
+    .countdown-tile { padding-block: 1rem; }
+    .celebration-intro .invitation-quote { margin-bottom: 1.25rem; }
+  }
+
+  .secondary-action {
+    border: 1px solid theme('colors.gold.border');
+    background: #ffffff99;
+    color: theme('colors.champagne.muted');
+    box-shadow: inset 0 1px 0 white, 0 4px 14px #6b5b450d;
+    border-radius: 999px;
+    transition: background .25s ease, transform .25s ease;
+  }
+
+  .secondary-action:hover { background: theme('colors.void'); }
+
   .bg-gold-foil {
-    background: linear-gradient(120deg, #C6A15B, #E4CD9A, #F3E3B8, #E4CD9A, #C6A15B);
+    background: var(--gold-button);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 #ffffff80, 0 10px 26px #6b5b452b;
     color: theme('colors.champagne.DEFAULT');
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: var(--surface-filter, blur(14px));
+    backdrop-filter: var(--surface-filter, blur(14px));
     transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s ease;
   }
 
@@ -82,8 +127,6 @@
 
   /* Frosted Glass Velvet Card */
   /* Keep blur local to surfaces so fixed overlays retain their viewport. */
-  header.fixed,
-  nav.fixed,
   .bg-surface-container\/95,
   .bg-surface-lowest\/90,
   .bg-surface-lowest\/80,
@@ -93,8 +136,8 @@
   .bg-surface\/90,
   .bg-velvet\/70,
   .bg-velvet\/80 {
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
-    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: var(--surface-filter, blur(14px) saturate(135%));
+    backdrop-filter: var(--surface-filter, blur(14px) saturate(135%));
     background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.64), transparent 55%, rgba(228, 205, 154, 0.12));
   }
 
@@ -106,15 +149,15 @@
   .glass-card {
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.46));
     box-shadow: inset 0 1px 0 white, 0 8px 24px rgba(107, 91, 69, 0.09);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: var(--surface-filter, blur(16px));
+    -webkit-backdrop-filter: var(--surface-filter, blur(16px));
     border: 1px solid rgba(198, 161, 91, 0.35);
   }
 
   .glass-card-elevated {
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.64) 60%, rgba(251, 247, 239, 0.78));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: var(--surface-filter, blur(20px));
+    -webkit-backdrop-filter: var(--surface-filter, blur(20px));
     border: 1px solid rgba(198, 161, 91, 0.55);
     box-shadow: inset 0 1px 0 white, 0 12px 32px -4px rgba(107, 91, 69, 0.16);
   }
@@ -142,7 +185,6 @@
     position: relative;
     transform-style: preserve-3d;
     transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s ease;
-    will-change: transform;
   }
 
   .interactive-tilt::after {
@@ -159,22 +201,6 @@
     transition: opacity 0.3s ease;
     mix-blend-mode: overlay;
     z-index: 20;
-  }
-
-  /* Authentic 3D Wax Seal Medallion */
-  .wax-seal-stamp {
-    background: radial-gradient(circle at 35% 35%, #F3E3B8 0%, #E4CD9A 35%, #C6A15B 80%, #9C7A35 100%);
-    box-shadow:
-      0 6px 16px -2px rgba(107, 91, 69, 0.26),
-      0 0 20px 2px rgba(198, 161, 91, 0.35),
-      inset 0 2px 3px rgba(255, 255, 255, 0.4),
-      inset 0 -2px 4px rgba(107, 91, 69, 0.4);
-  }
-
-  .wax-seal-rim {
-    box-shadow:
-      inset 0 1px 2px rgba(255, 255, 255, 0.5),
-      inset 0 -2px 3px rgba(107, 91, 69, 0.5);
   }
 
   /* Tactile Button Feedback */
@@ -197,23 +223,6 @@
   }
   100% {
     background-position: -200% center;
-  }
-}
-
-@keyframes sealPulseGlow {
-  0%, 100% {
-    box-shadow:
-      0 6px 16px -2px rgba(107, 91, 69, 0.25),
-      0 0 15px 1px rgba(198, 161, 91, 0.3),
-      inset 0 2px 3px rgba(255, 255, 255, 0.4);
-    transform: scale(1);
-  }
-  50% {
-    box-shadow:
-      0 8px 24px -2px rgba(107, 91, 69, 0.35),
-      0 0 30px 6px rgba(198, 161, 91, 0.55),
-      inset 0 2px 4px rgba(255, 255, 255, 0.6);
-    transform: scale(1.03);
   }
 }
 
@@ -340,10 +349,6 @@
   }
 }
 
-.animate-seal-pulse {
-  animation: sealPulseGlow 3s ease-in-out infinite;
-}
-
 .animate-float-gentle {
   animation: floatGentle 4.5s ease-in-out infinite;
 }
@@ -368,20 +373,29 @@
   animation: cornerExpandBR 0.7s var(--ease-luxury) forwards;
 }
 
-.animate-cascade-1 {
-  animation: heroCascadeFadeUp 0.8s var(--ease-luxury) 0.1s both;
+@keyframes driftGold {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15%, 85% { opacity: .42; }
+  50% { transform: translate(12px, -52vh); opacity: .18; }
+  100% { transform: translate(-6px, -105vh); opacity: 0; }
 }
 
-.animate-cascade-2 {
-  animation: heroCascadeFadeUp 0.9s var(--ease-luxury) 0.25s both;
+.gold-particles span {
+  position: absolute;
+  top: 101%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: theme('colors.gold.DEFAULT');
+  box-shadow: 0 0 5px #c6a15baa;
+  animation: driftGold linear infinite;
 }
 
-.animate-cascade-3 {
-  animation: heroCascadeFadeUp 0.9s var(--ease-luxury) 0.4s both;
-}
-
-.animate-cascade-4 {
-  animation: heroCascadeFadeUp 1s var(--ease-luxury) 0.55s both;
+.gold-particles span:nth-child(4n) {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(#e4cd9a, transparent 70%);
+  box-shadow: none;
 }
 
 /* Cinematic Scroll-Reveal Unfurling */
@@ -389,12 +403,11 @@
   opacity: 0;
   transform: translateY(28px) scale(0.985);
   transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
-  will-change: opacity, transform;
 }
 
 .scroll-reveal.is-revealed {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: none;
 }
 
 .reveal-stagger-1 { transition-delay: 80ms; }
@@ -408,8 +421,20 @@
   height: 1.5px;
   background: linear-gradient(90deg, #9C7A35 0%, #C6A15B 50%, #F3E3B8 100%);
   box-shadow: 0 0 8px rgba(198, 161, 91, 0.7);
-  transition: width 0.12s ease-out;
-  will-change: width;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@keyframes scrollProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: scroll(root)) {
+  .scroll-progress-line {
+    animation: scrollProgress linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
 /* Ken Burns Subtle Photo Motion */
@@ -427,28 +452,30 @@
 
 .animate-ken-burns {
   animation: kenBurns 18s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
-/* Arched Editorial Photo Frame */
-.arched-photo-frame {
-  border-top-left-radius: 140px;
-  border-top-right-radius: 140px;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
-  overflow: hidden;
-  position: relative;
-}
-
-.gold-glow-border {
-  box-shadow: 0 12px 35px rgba(107, 91, 69, 0.18), 0 0 30px rgba(198, 161, 91, 0.25);
+@media (pointer: coarse), (max-width: 767px) {
+  /* Keep glass highlights, but avoid filtering every layer behind nested cards. */
+  :root { --surface-filter: none; }
+  .gold-particles span:nth-child(n+13), .interactive-tilt::after { display: none; }
+  .interactive-tilt { transform-style: flat; }
+  .scroll-reveal {
+    transition-duration: .36s;
+    transition-delay: 0s;
+  }
+  .scroll-reveal:not(.is-revealed) { transform: translateY(10px); }
+  .text-gold-shimmer, .cover-names .cover-script { animation: none; }
+  .animate-ken-burns { animation: none; transform: scale(1.04); }
+  .is-revealed .animate-ken-burns { animation: kenBurns 14s ease-in-out; }
 }
 
 /* Accessibility: Prefers Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  .gold-particles { display: none; }
+  *:not(.scroll-progress-line),
   ::before,
   ::after {
+    animation-delay: 0s !important;
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
@@ -470,4 +497,8 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(198, 161, 91, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
