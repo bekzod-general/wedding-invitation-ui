@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-surface-lowest/95 backdrop-blur-md border-b border-gold/30 transition-all shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+    <header className="fixed top-0 left-0 right-0 z-40 bg-surface-lowest/80 backdrop-blur-md border-b border-gold/30 transition-all shadow-[0_4px_20px_rgba(107,91,69,0.12)]">
       <div className="max-w-lg mx-auto px-3.5 sm:px-4 h-15 py-2 flex items-center justify-between">
         {/* Brand Monogram & Section Breadcrumb */}
         <button
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-serif text-sm text-gold font-bold">
                 B&amp;P
               </span>
-              <span className="text-[10px] font-mono text-champagne-muted/80">
+              <span className="text-[10px] font-mono text-champagne-muted">
                 23.01
               </span>
             </div>
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className={`px-3 py-1 text-xs uppercase tracking-wider font-semibold transition-all relative ${
                     isSelected
                       ? 'bg-velvet text-gold font-bold shadow-sm'
-                      : 'text-champagne-muted/70 hover:text-champagne hover:bg-surface-high/40'
+                      : 'text-champagne-muted hover:text-champagne hover:bg-surface-high/40'
                   }`}
                   aria-pressed={isSelected}
                 >

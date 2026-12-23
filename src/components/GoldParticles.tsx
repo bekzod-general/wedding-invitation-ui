@@ -86,9 +86,9 @@ export const GoldParticles: React.FC = () => {
         if (p.isBokeh) {
           // Layer 2: Soft out-of-focus bokeh sparkle orb
           const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
-          gradient.addColorStop(0, `rgba(255, 246, 214, ${currentOpacity.toFixed(3)})`);
-          gradient.addColorStop(0.5, `rgba(212, 175, 55, ${(currentOpacity * 0.6).toFixed(3)})`);
-          gradient.addColorStop(1, 'rgba(212, 175, 55, 0)');
+          gradient.addColorStop(0, `rgba(243, 227, 184, ${currentOpacity.toFixed(3)})`);
+          gradient.addColorStop(0.5, `rgba(198, 161, 91, ${(currentOpacity * 0.6).toFixed(3)})`);
+          gradient.addColorStop(1, 'rgba(198, 161, 91, 0)');
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -98,9 +98,9 @@ export const GoldParticles: React.FC = () => {
           // Layer 1: Sharp golden micro-dust mote
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(229, 193, 88, ${currentOpacity.toFixed(2)})`;
+          ctx.fillStyle = `rgba(224, 192, 120, ${currentOpacity.toFixed(2)})`;
           ctx.shadowBlur = 5;
-          ctx.shadowColor = 'rgba(212, 175, 55, 0.7)';
+          ctx.shadowColor = 'rgba(198, 161, 91, 0.7)';
           ctx.fill();
           ctx.shadowBlur = 0;
         }

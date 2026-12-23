@@ -109,9 +109,9 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
             </p>
 
             {/* Interactive Map Card with Golden Border Sheen */}
-            <div className="relative border border-gold/40 shadow-velvet-depth overflow-hidden bg-surface-lowest mb-5 transition-all hover:border-gold/70">
+            <div className="relative border border-gold/50 shadow-velvet-depth overflow-hidden bg-void mb-5 transition-all hover:border-gold/70">
               {/* Map Header with Satellite / Standard Toggle */}
-              <div className="bg-surface-high/90 px-3.5 py-2 border-b border-gold/25 flex items-center justify-between text-xs">
+              <div className="bg-surface-lowest/80 px-3.5 py-2 border-b border-gold/25 flex items-center justify-between text-xs">
                 <span className="text-champagne-muted font-sans text-xs uppercase tracking-wider font-medium">
                   {WEDDING_CONFIG.venue.gpsText}
                 </span>
@@ -120,8 +120,8 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
                     onClick={() => setMapType('standard')}
                     className={`px-2.5 py-1 text-[10px] uppercase tracking-wider border transition-all ${
                       mapType === 'standard'
-                        ? 'bg-velvet text-gold border-gold font-bold shadow-sm'
-                        : 'text-champagne-muted border-transparent hover:text-champagne'
+                        ? 'bg-velvet/80 text-champagne border-gold font-bold shadow-gold-subtle'
+                        : 'text-champagne-muted border-transparent hover:bg-velvet/50 hover:text-champagne'
                     }`}
                   >
                     {t('venue.mapModeStandard')}
@@ -130,8 +130,8 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
                     onClick={() => setMapType('satellite')}
                     className={`px-2.5 py-1 text-[10px] uppercase tracking-wider border transition-all ${
                       mapType === 'satellite'
-                        ? 'bg-velvet text-gold border-gold font-bold shadow-sm'
-                        : 'text-champagne-muted border-transparent hover:text-champagne'
+                        ? 'bg-velvet/80 text-champagne border-gold font-bold shadow-gold-subtle'
+                        : 'text-champagne-muted border-transparent hover:bg-velvet/50 hover:text-champagne'
                     }`}
                   >
                     {t('venue.mapModeSatellite')}
@@ -146,7 +146,7 @@ export const VenueSection: React.FC<VenueSectionProps> = () => {
                   src={WEDDING_CONFIG.venue.embedUrl}
                   className={`w-full h-full ${
                     mapType === 'standard'
-                      ? 'filter invert-[0.9] hue-rotate-[180deg] contrast-[1.1] opacity-90 hover:opacity-100'
+                      ? 'saturate-[0.8] opacity-95 hover:opacity-100'
                       : 'opacity-95'
                   } transition-all`}
                   loading="lazy"

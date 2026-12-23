@@ -17,7 +17,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
       particleCount: 75,
       spread: 90,
       origin: { y: 0.55 },
-      colors: ['#D4AF37', '#F7E7CE', '#E5C158', '#FFD700', '#AA820A'],
+      colors: ['#C6A15B', '#FBF7EF', '#E0C078', '#E4CD9A', '#9C7A35'],
       shapes: ['star', 'circle'],
       ticks: 220,
       gravity: 0.85,
@@ -32,7 +32,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
         angle: 60,
         spread: 60,
         origin: { x: 0.15, y: 0.65 },
-        colors: ['#D4AF37', '#F7E7CE', '#E5C158', '#FFF8DC'],
+        colors: ['#C6A15B', '#FBF7EF', '#E0C078', '#F3E3B8'],
         ticks: 250,
         zIndex: 9999,
       });
@@ -41,7 +41,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
         angle: 120,
         spread: 60,
         origin: { x: 0.85, y: 0.65 },
-        colors: ['#D4AF37', '#F7E7CE', '#E5C158', '#FFF8DC'],
+        colors: ['#C6A15B', '#FBF7EF', '#E0C078', '#F3E3B8'],
         ticks: 250,
         zIndex: 9999,
       });
@@ -83,7 +83,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
       className={`fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden transition-all duration-700 ${
         isOpenStage === 'opened' ? 'opacity-0 pointer-events-none scale-105' : 'opacity-100'
       }`}
-      style={{ backgroundColor: '#12050A' }}
+      style={{ backgroundColor: '#FBF7EF' }}
     >
       {/* Discreet Top Bar: Monogram & Language Switcher */}
       <div className="absolute top-4 left-4 right-4 max-w-lg mx-auto flex items-center justify-between z-50 pointer-events-auto">
@@ -95,14 +95,14 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
             <span className="font-serif text-xs text-gold font-semibold tracking-wider">
               B&amp;P
             </span>
-            <span className="text-[9px] font-mono text-champagne-muted/70">
+            <span className="text-[9px] font-mono text-champagne-muted">
               23.01
             </span>
           </div>
         </div>
 
         {/* Segmented Language Selector */}
-        <div className="flex items-center border border-gold/40 bg-[#1A0910] p-0.5">
+        <div className="flex items-center border border-gold/40 bg-surface-lowest/80 p-0.5">
           {(['uz', 'ru', 'en'] as const).map((lang) => {
             const isSelected = (i18n.language || 'uz') === lang;
             return (
@@ -112,7 +112,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
                 className={`px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-semibold transition-all relative ${
                   isSelected
                     ? 'bg-velvet text-gold font-bold shadow-sm'
-                    : 'text-champagne-muted/60 hover:text-champagne'
+                    : 'text-champagne-muted hover:text-champagne'
                 }`}
                 aria-pressed={isSelected}
               >
@@ -137,23 +137,23 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
           <p className="text-xs sm:text-sm uppercase tracking-extrawide text-gold font-sans font-semibold mb-1">
             {t('intro.title')}
           </p>
-          <p className="text-xs text-champagne-muted/90 font-mono tracking-widest">
+          <p className="text-xs text-champagne-muted font-mono tracking-widest">
             {t('intro.dateCity')}
           </p>
         </div>
 
         {/* The 3D Envelope Body Container */}
-        <div className="relative w-full h-[280px] sm:h-[310px] preserve-3d shadow-[0_25px_60px_rgba(0,0,0,0.9)] border border-gold/45 bg-surface-lowest">
+        <div className="relative w-full h-[280px] sm:h-[310px] preserve-3d shadow-[0_25px_60px_rgba(107,91,69,0.22)] border border-gold/45 bg-surface-lowest">
           {/* 1. Envelope Back Inner Liner with Golden Damask Trim */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#2E0B15] to-[#16040B] border border-gold/30 overflow-hidden">
-            <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:12px_12px]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F3E3B8] to-[#FBF7EF] border border-gold/30 overflow-hidden">
+            <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#C6A15B_1px,transparent_1px)] [background-size:12px_12px]" />
           </div>
 
           {/* 2. Royal Stationery Invitation Letter (Slides Upwards out of Pocket) */}
           <div
             className={`absolute left-3 right-3 sm:left-4 sm:right-4 top-2 h-[265px] sm:h-[290px] bg-surface-container border border-gold/60 p-3.5 sm:p-5 text-center shadow-2xl transition-all duration-1000 ease-out preserve-3d flex flex-col items-center justify-between ${
               isCardExtracted
-                ? '-translate-y-32 sm:-translate-y-36 scale-[1.02] shadow-[0_25px_60px_rgba(212,175,55,0.3)] z-20 opacity-100'
+                ? '-translate-y-32 sm:-translate-y-36 scale-[1.02] shadow-[0_25px_60px_rgba(198,161,91,0.2)] z-20 opacity-100'
                 : 'translate-y-1 z-0 opacity-0 pointer-events-none'
             }`}
           >
@@ -206,17 +206,17 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
           <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
             {/* Left triangle flap */}
             <div
-              className="absolute left-0 bottom-0 top-0 w-1/2 bg-gradient-to-r from-[#3D0F1D] to-[#260811] border-l border-gold/30 shadow-md"
+              className="absolute left-0 bottom-0 top-0 w-1/2 bg-gradient-to-r from-[#FBF7EF] to-[#E4CD9A] border-l border-gold/30 shadow-md"
               style={{ clipPath: 'polygon(0 0, 100% 50%, 0 100%)' }}
             />
             {/* Right triangle flap */}
             <div
-              className="absolute right-0 bottom-0 top-0 w-1/2 bg-gradient-to-l from-[#3D0F1D] to-[#260811] border-r border-gold/30 shadow-md"
+              className="absolute right-0 bottom-0 top-0 w-1/2 bg-gradient-to-l from-[#FBF7EF] to-[#E4CD9A] border-r border-gold/30 shadow-md"
               style={{ clipPath: 'polygon(100% 0, 0 50%, 100% 100%)' }}
             />
             {/* Bottom triangular pocket flap */}
             <div
-              className="absolute left-0 right-0 bottom-0 h-full bg-gradient-to-t from-[#4A1525] to-[#2D0A15] border-b border-gold/45 shadow-[0_-8px_20px_rgba(0,0,0,0.6)]"
+              className="absolute left-0 right-0 bottom-0 h-full bg-gradient-to-t from-[#FFFFFF] to-[#F3E3B8] border-b border-gold/45 shadow-[0_-8px_20px_rgba(107,91,69,0.12)]"
               style={{ clipPath: 'polygon(0 100%, 50% 48%, 100% 100%)' }}
             />
           </div>
@@ -235,25 +235,25 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
           >
             {/* Flap Outer Face (Burgundy Velvet with Gold Edging) */}
             <div
-              className="absolute inset-0 bg-gradient-to-b from-[#4A1525] to-[#360D1A] border-t border-gold/40 shadow-xl backface-hidden flex items-center justify-center"
+              className="absolute inset-0 bg-gradient-to-b from-[#FFFFFF] to-[#F1E8D8] border-t border-gold/40 shadow-xl backface-hidden flex items-center justify-center"
               style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
             >
               {/* Subtle gold line accent along the flap triangle */}
               <div
                 className="absolute inset-1 pointer-events-none opacity-40"
-                style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)', borderTop: '1px solid #D4AF37' }}
+                style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)', borderTop: '1px solid #C6A15B' }}
               />
             </div>
 
             {/* Flap Inner Face (Visible after opening -180deg) */}
             <div
-              className="absolute inset-0 bg-gradient-to-b from-[#25060E] to-[#180309] border-t border-gold/30 shadow-inner"
+              className="absolute inset-0 bg-gradient-to-b from-[#E4CD9A] to-[#FBF7EF] border-t border-gold/30 shadow-inner"
               style={{
                 clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
                 transform: 'rotateX(180deg)',
               }}
             >
-              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:10px_10px]" />
+              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#C6A15B_1px,transparent_1px)] [background-size:10px_10px]" />
             </div>
           </div>
 
@@ -272,7 +272,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
                 {/* Wax Seal Medallion Stamp */}
                 <div className="relative w-16 h-16 sm:w-20 sm:h-20 aspect-square rounded-full shrink-0 wax-seal-stamp flex items-center justify-center cursor-pointer transition-shadow">
                   {/* Organic Stamped Wax Rim */}
-                  <div className="absolute inset-1 rounded-full wax-seal-rim border border-amber-300/40 pointer-events-none" />
+                  <div className="absolute inset-1 rounded-full wax-seal-rim border border-gold-light/40 pointer-events-none" />
 
                   {/* Embossed Monogram */}
                   <div className="flex flex-col items-center justify-center text-center">
@@ -299,7 +299,7 @@ export const WaxSealIntro: React.FC<WaxSealIntroProps> = ({ onOpen }) => {
             <span>{t('intro.button')}</span>
             <Heart className="w-3.5 h-3.5 text-velvet fill-velvet" />
           </button>
-          <p className="text-xs text-champagne-muted/80 tracking-wider mt-2.5 font-sans">
+          <p className="text-xs text-champagne-muted tracking-wider mt-2.5 font-sans">
             {t('intro.hint')}
           </p>
         </div>

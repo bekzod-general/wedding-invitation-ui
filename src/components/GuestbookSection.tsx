@@ -138,7 +138,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
                 particleCount: 55,
                 spread: 75,
                 origin: {y: 0.7},
-                colors: ['#D4AF37', '#F7E7CE', '#E5C158', '#FF6B8B'],
+                colors: ['#C6A15B', '#FBF7EF', '#E0C078', '#B8934C'],
                 shapes: ['star', 'circle'],
                 ticks: 200,
                 zIndex: 9999,
@@ -248,7 +248,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder={t('wishes.namePlaceholder')}
-                                    className="w-full px-4 py-3 bg-surface-lowest/80 border border-gold/40 text-champagne placeholder-champagne-muted/40 text-sm sm:text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                                    className="w-full px-4 py-3 bg-surface-lowest/80 border border-gold/40 text-champagne placeholder-champagne-muted text-sm sm:text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
                                 />
                             </div>
 
@@ -296,7 +296,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
                                     placeholder={t('wishes.messagePlaceholder')}
-                                    className="w-full px-4 py-3 bg-surface-lowest/80 border border-gold/40 text-champagne placeholder-champagne-muted/40 text-sm sm:text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all resize-none"
+                                    className="w-full px-4 py-3 bg-surface-lowest/80 border border-gold/40 text-champagne placeholder-champagne-muted text-sm sm:text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all resize-none"
                                 />
                             </div>
 
@@ -370,7 +370,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
                         {visiblePendingWishes.map((item) => (
                             <div
                                 key={item.id}
-                                className="glass-card-elevated border-2 border-amber-400/60 p-5 relative transition-all shadow-[0_0_20px_rgba(217,119,6,0.25)] animate-fade-in"
+                                className="glass-card-elevated border-2 border-gold/60 p-5 relative transition-all shadow-[0_0_20px_rgba(198,161,91,0.2)] animate-fade-in"
                             >
                                 <div className="flex items-start justify-between gap-3 mb-2.5">
                                     <div className="flex items-center gap-3">
@@ -392,7 +392,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
                                     </div>
 
                                     <span
-                                        className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 bg-amber-500/20 border border-amber-500/40 px-2.5 py-1 font-sans">
+                                        className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs text-gold bg-gold/20 border border-gold/40 px-2.5 py-1 font-sans">
                     <Clock className="w-3.5 h-3.5 animate-pulse"/>
                     <span>{t('wishes.pendingBadge')}</span>
                   </span>
@@ -440,7 +440,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
                                             </div>
                                         </div>
 
-                                        <span className="text-xs text-champagne-muted/70 font-sans whitespace-nowrap">
+                                        <span className="text-xs text-champagne-muted font-sans whitespace-nowrap">
                       {getDateDisplay(item)}
                     </span>
                                     </div>
@@ -485,9 +485,9 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
             {/* Luxury Royal Confirmation Modal */}
             {showConfirmationModal && submittedWishPreview && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-void/85 backdrop-blur-md animate-fade-in">
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-void/65 backdrop-blur-md animate-fade-in">
                     <div
-                        className="relative w-full max-w-md bg-surface-lowest border-2 border-gold/70 shadow-velvet-depth p-6 sm:p-7 text-center">
+                        className="relative w-full max-w-md bg-surface-lowest/90 border-2 border-gold/70 shadow-velvet-depth p-6 sm:p-7 text-center">
                         {/* Ornate Corner Brackets */}
                         <div
                             className="absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-gold pointer-events-none"/>
@@ -532,7 +532,7 @@ export const GuestbookSection: React.FC<GuestbookSectionProps> = () => {
                   {submittedWishPreview.name}
                 </span>
                                 <span
-                                    className="inline-flex items-center gap-1 text-[10px] text-amber-300 font-sans uppercase tracking-wider bg-amber-500/15 border border-amber-500/30 px-2 py-0.5">
+                                    className="inline-flex items-center gap-1 text-[10px] text-gold font-sans uppercase tracking-wider bg-gold/15 border border-gold/30 px-2 py-0.5">
                   <Clock className="w-3 h-3"/>
                                     {t('wishes.pendingBadge')}
                 </span>

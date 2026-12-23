@@ -98,7 +98,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="relative inline-flex items-center justify-center my-2 animate-float-gentle">
             <div className="w-24 h-24 sm:w-28 sm:h-28 border border-gold/70 flex flex-col items-center justify-center bg-velvet/60 shadow-velvet-depth relative group">
               <div className="absolute inset-1.5 border border-gold/35 pointer-events-none" />
-              <span className="font-serif text-3xl sm:text-4xl text-gold font-light tracking-widest drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]">
+              <span className="font-serif text-3xl sm:text-4xl text-gold font-light tracking-widest drop-shadow-[0_2px_10px_rgba(198,161,91,0.28)]">
                 BP
               </span>
               <span className="text-[8px] uppercase tracking-widest text-champagne-muted font-sans mt-1">
@@ -244,7 +244,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               }`}
             >
               <div className="overflow-hidden">
-                <div className="bg-surface-lowest/95 border border-gold/50 p-2 space-y-1.5 shadow-velvet-depth">
+                <div className="bg-surface-lowest/80 border border-gold/50 p-2 space-y-1.5 shadow-velvet-depth">
                   <a
                     href={getGoogleCalendarUrl(currentLang)}
                     target="_blank"
@@ -271,7 +271,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       <Download className="w-4 h-4 text-gold shrink-0 group-hover:translate-y-0.5 transition-transform" />
                       <span>{t('hero.calendarIcs')}</span>
                     </div>
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-champagne-muted/70 group-hover:text-gold/90">
+                    <span className="text-[10px] uppercase font-mono tracking-wider text-champagne-muted group-hover:text-gold/90">
                       .ICS
                     </span>
                   </button>

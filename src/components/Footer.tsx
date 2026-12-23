@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = () => {
 
         <div className="hairline-gold w-28 mx-auto my-4" />
 
-        <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-champagne-muted/70 font-mono">
+        <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-champagne-muted font-mono">
           <span>{t('footer.copyright')}</span>
           <span>•</span>
           <Heart className="w-3.5 h-3.5 text-velvet fill-velvet" />
